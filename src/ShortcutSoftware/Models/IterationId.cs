@@ -1,0 +1,24 @@
+using System.Text.Json.Serialization;
+using ShortcutSoftware.Core.Models;
+
+namespace ShortcutSoftware.Models;
+
+public record IterationId
+{
+    /// <summary>
+    /// The old value.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("old")]
+    public long? Old { get; init; }
+
+    /// <summary>
+    /// The new value.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("new")]
+    public long? New { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

@@ -1,0 +1,49 @@
+using System;
+using System.Text.Json.Serialization;
+using ShortcutSoftware.Core.Models;
+
+namespace ShortcutSoftware.Models;
+
+public record DisplayIcon
+{
+    /// <summary>
+    /// A string description of this resource.
+    /// </summary>
+    [JsonPropertyName("entity_type")]
+    public required string EntityType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// The unique ID of the Icon.
+    /// </summary>
+    [JsonPropertyName("id")]
+    public required Guid Id { get; init; }
+
+    /// <summary>
+    /// The time/date that the Icon was created.
+    /// </summary>
+    [JsonPropertyName("created_at")]
+    public required DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
+    /// The time/date that the Icon was updated.
+    /// </summary>
+    [JsonPropertyName("updated_at")]
+    public required DateTimeOffset UpdatedAt { get; init; }
+
+    /// <summary>
+    /// The URL of the Icon.
+    /// </summary>
+    [JsonPropertyName("url")]
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
